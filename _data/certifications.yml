@@ -9,3 +9,5 @@
   image: cysa.jpeg
 - name: CompTIA PenTest+
   image: pentest.jpeg
+- name: AWS Certified Advanced Networking - Specialty
+  image: aws-ans.jpeg
