@@ -6,7 +6,7 @@
     - Python
     - TCP Sockets
     - HTTP
-  github: https://github.com/aadhil-anwer
+  # github: add the repo URL here once the code is published
   # live: https://optional-live-url.com  (uncomment if there's a live demo)
 
 # - name: Another Project
