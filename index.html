@@ -1,71 +1,31 @@
 ---
 layout: default
-title: Home
-description: "Aadhil Anwar - Security engineer at GoDaddy specializing in network security, vulnerability research, API exploitation, and cloud security on AWS."
+description: "Network security engineer at GoDaddy. I work on infrastructure, access control, and making sure controls still hold as things change."
+redirect_from:
+  - /about/
+  - /contact/
 ---
+{% assign profile = site.data.profile %}
+{% assign credentials = site.data.credentials %}
 {% include icons.html %}
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "dateCreated": "2025-01-01T00:00:00+05:30",
-  "dateModified": "2026-10-07T00:00:00+05:30",
   "mainEntity": {
     "@type": "Person",
-    "@id": "https://aadhilanwar.dev/#person",
-    "name": "Aadhil Anwar",
-    "alternateName": ["Aadhil Anwar Sadath", "aadhil-anwer", "aadhilanwer"],
-    "url": "https://aadhilanwar.dev",
-    "image": "https://aadhilanwar.dev/images/headshot.jpg",
-    "jobTitle": "Security Engineer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "GoDaddy",
-      "url": "https://godaddy.com"
-    },
-    "description": "Security engineer at GoDaddy specializing in network security, vulnerability research, API exploitation, and cloud security on AWS. Reported high-severity vulnerabilities (CVSS 9.1, 8.8, 9.6) in production APIs and university systems. Top 3% on TryHackMe. AWS Advanced Networking Specialty and CompTIA Security+, Network+, CySA+ and PenTest+ certified.",
-    "knowsAbout": [
-      "Network Security",
-      "Vulnerability Research",
-      "Penetration Testing",
-      "API Security",
-      "Cloud Security",
-      "AWS",
-      "DevSecOps",
-      "Web Application Security",
-      "Infrastructure Security",
-      "VLAN Architecture",
-      "Access Control",
-      "Threat Detection",
-      "Security Automation",
-      "Bug Bounty",
-      "Responsible Disclosure",
-      "Incident Response",
-      "Phishing Analysis",
-      "Burp Suite",
-      "Wireshark",
-      "Splunk",
-      "Metasploit",
-      "Nessus",
-      "Python",
-      "Bash"
-    ],
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Lovely Professional University"
-    },
-    "sameAs": [
-      "https://github.com/aadhil-anwer",
-      "https://in.linkedin.com/in/aadhilanwer"
-    ],
+    "@id": "{{ site.url }}/#person",
+    "name": {{ profile.name | jsonify }},
+    "url": "{{ site.url }}",
+    "jobTitle": {{ profile.role | jsonify }},
+    "description": {{ profile.summary | jsonify }},
+    "worksFor": { "@type": "Organization", "name": {{ profile.employer | jsonify }} },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lovely Professional University" },
+    "sameAs": {{ profile.links | map: "url" | jsonify }},
     "hasCredential": [
-      { "@type": "EducationalOccupationalCredential", "name": "AWS Certified Advanced Networking - Specialty", "credentialCategory": "certification", "dateCreated": "2026-12-01", "expires": "2029-12-01", "recognizedBy": { "@type": "Organization", "name": "Amazon Web Services", "url": "https://aws.amazon.com/certification/" } },
-      { "@type": "EducationalOccupationalCredential", "name": "CompTIA Security+ CE", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "CompTIA", "url": "https://www.comptia.org" } },
-      { "@type": "EducationalOccupationalCredential", "name": "CompTIA Network+ CE", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "CompTIA", "url": "https://www.comptia.org" } },
-      { "@type": "EducationalOccupationalCredential", "name": "CompTIA CySA+", "credentialCategory": "certification", "dateCreated": "2026-06-30", "expires": "2029-06-30", "recognizedBy": { "@type": "Organization", "name": "CompTIA", "url": "https://www.comptia.org" } },
-      { "@type": "EducationalOccupationalCredential", "name": "CompTIA PenTest+", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "CompTIA", "url": "https://www.comptia.org" } },
-      { "@type": "EducationalOccupationalCredential", "name": "QuickHeal DFIR", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "Quick Heal" } }
+      {% for cert in credentials.certifications %}{ "@type": "EducationalOccupationalCredential", "name": {{ cert.name | jsonify }}, "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": {{ cert.issuer | jsonify }} } }{% unless forloop.last %},
+      {% endunless %}{% endfor %}
     ]
   }
 }
@@ -75,26 +35,28 @@ description: "Aadhil Anwar - Security engineer at GoDaddy specializing in networ
   <div class="container-wide">
     <div class="hero-grid">
       <div class="hero-content">
-        <p class="hero-kicker">Network Security &middot; GoDaddy</p>
-        <h1 class="hero-name">Aadhil Anwar</h1>
-        <p class="hero-tagline">Security engineer working on network and cloud infrastructure.</p>
+        <h1 class="hero-name">{{ profile.name }}</h1>
+        <p class="hero-tagline">{{ profile.role }} at {{ profile.employer }}.</p>
         <div class="hero-bio">
-          <p>I work in network security at <a href="https://godaddy.com" target="_blank">GoDaddy</a>: infrastructure security, access control architecture, and cloud security on AWS. Day to day that means segmentation and ACL design, and making sure controls still hold as the environment changes.</p>
-          <p>Before this I spent time on the offensive side, reporting high-severity vulnerabilities in production APIs. Most traced back to ordinary causes: trust placed in the client, access checks in the wrong place. That experience informs how I approach defense.</p>
-          <p>I write here about networks, security, and what I'm learning along the way.</p>
+          {% for paragraph in profile.about %}
+          <p>{{ paragraph }}</p>
+          {% endfor %}
         </div>
-        <ul class="hero-facts">
-          <li><span class="fact-label">Bug bounty</span> CVSS 9.1 &amp; 8.8 in production APIs</li>
-          <li><span class="fact-label">TryHackMe</span> Top 3 percent, 120+ labs</li>
-          <li><span class="fact-label">Certified</span> AWS Advanced Networking, Security+, Network+, CySA+, PenTest+</li>
-        </ul>
         <div class="hero-links">
-          {% for link in site.data.social %}
-          <a href="{{ link.url }}" {% if link.icon != 'email' %}target="_blank" rel="noopener"{% endif %} class="social-btn">
-            <svg class="icon"><use href="#icon-{{ link.icon }}"></use></svg>
+          {% for link in profile.links %}
+          <a href="{{ link.url }}" target="_blank" rel="noopener" class="social-btn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-{{ link.icon }}"></use></svg>
             <span>{{ link.name }}</span>
           </a>
           {% endfor %}
+          <a href="mailto:{{ profile.email }}" class="social-btn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-email"></use></svg>
+            <span>Email</span>
+          </a>
+          <a href="{{ '/assets/resume.pdf' | relative_url }}" class="social-btn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-resume"></use></svg>
+            <span>Resume</span>
+          </a>
         </div>
       </div>
       <div class="hero-image">
@@ -106,54 +68,40 @@ description: "Aadhil Anwar - Security engineer at GoDaddy specializing in networ
 
 <section class="section">
   <div class="container-wide">
-    <div class="columns-auto">
-      <div class="col">
-        <div class="section-header">
-          <h2>Recent blog posts</h2>
-          <span class="header-dot">&bull;</span>
-          <a href="{{ '/blog' | relative_url }}" class="section-link">Full archive &rarr;</a>
-        </div>
-        <p class="section-desc">Notes on networks, security, and systems.</p>
-        {% assign posts = site.posts | where: "type", "blog" %}
-        {% if posts.size > 0 %}
-        <ul class="bullet-list">
-          {% for post in posts limit:8 %}
-          <li>
-            <span class="bullet-date">{{ post.date | date: "%b %d, %Y" }}</span>
-            <span class="bullet-sep">:</span>
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          </li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <div class="empty-state"><p>Coming soon. Stay tuned.</p></div>
-        {% endif %}
-      </div>
-      <!-- Writeups section commented out
-      <div class="col">
-        <div class="section-header">
-          <h2>Writeups</h2>
-          <span class="header-dot">&bull;</span>
-          <a href="{{ '/writeups' | relative_url }}" class="section-link">Full archive &rarr;</a>
-        </div>
-        <p class="section-desc">Vulnerability writeups and security research.</p>
-        {% if site.writeups.size > 0 %}
-        <ul class="bullet-list">
-          {% for writeup in site.writeups reversed limit:8 %}
-          <li><a href="{{ writeup.url | relative_url }}">{{ writeup.title }}</a></li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <div class="empty-state"><p>Coming soon. Stay tuned.</p></div>
-        {% endif %}
-      </div>
-      -->
+    <div class="section-header">
+      <h2>Independent research</h2>
+    </div>
+    <div class="talks-list">
+      {% for item in site.data.research %}
+      {% include entry.html entry=item %}
+      {% endfor %}
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container-wide">
-    <p class="section-aside">Certifications, background, and the longer version are on the <a href="{{ '/about' | relative_url }}">about page</a>.</p>
+    <div class="section-header">
+      <h2>Credentials</h2>
+    </div>
+    <div class="cert-grid">
+      {% for cert in credentials.certifications %}
+      <div class="cert-card">
+        {% if cert.image %}
+        <div class="cert-card-img">
+          <img src="{{ '/images/' | append: cert.image | relative_url }}" alt="{{ cert.name }} certificate" width="800" height="500" loading="lazy">
+        </div>
+        {% endif %}
+        <div class="cert-card-name">{{ cert.name }}</div>
+        <div class="cert-card-date">{{ cert.date }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <ul class="bullet-list bullet-columns">
+      {% for item in credentials.other %}
+      <li>{{ item }}</li>
+      {% endfor %}
+      <li>{{ credentials.education }}</li>
+    </ul>
   </div>
 </section>

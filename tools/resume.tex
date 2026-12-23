@@ -1,0 +1,238 @@
+% Source of assets/resume.pdf. Build: see README.md.
+\documentclass[a4paper,10pt]{article}
+
+% ---------- PACKAGES ----------
+\usepackage[margin=1.25cm, top=0.8cm, bottom=0.8cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{iftex}
+% No joined letters (fi, fl): resume parsers read them as unknown characters.
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{microtype}
+  \DisableLigatures[f]{encoding=*,family=*}
+  \input{glyphtounicode}\pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf, ItalicFont=lmroman10-italic.otf, Ligatures={TeX,NoCommon}]
+\fi
+
+\hypersetup{pdftitle={Aadhil Anwar - Resume}, pdfauthor={Aadhil Anwar}, pdflang={en}}
+\providecommand*{\phone}{} % set by a private wrapper file, never here
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+% ---------- SECTION FORMATTING ----------
+\titleformat{\section}
+  {\normalsize\bfseries}
+  {}
+  {0em}
+  {}
+  [\titlerule]
+
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% ---------- CUSTOM COMMANDS ----------
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{X r}
+    \textbf{#1} & \textit{#2} \\
+    \textit{#3} & \textit{#4}
+  \end{tabularx}
+  \vspace{-5pt}
+}
+
+\newcommand{\resumeProject}[2]{
+  \vspace{1pt}
+  \begin{tabularx}{\textwidth}{X r}
+    \textbf{#1} & \textit{#2}
+  \end{tabularx}
+  \vspace{-11pt}
+}
+
+\newcommand{\resumeListStart}{
+  \begin{itemize}[
+    leftmargin=13pt,
+    itemsep=1pt,
+    topsep=2pt,
+    parsep=0pt,
+    partopsep=0pt
+  ]
+}
+
+\newcommand{\resumeListEnd}{
+  \end{itemize}
+  \vspace{2pt}
+}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+    {\Large \textbf{AADHIL ANWAR}} \\[3pt]
+    \small
+    Network Security Engineer
+    \textbar\ Infrastructure Security
+    \textbar\ Network Engineering \\[3pt]
+    Delhi NCR, India
+    \ifx\phone\empty\else\textbar\ \phone\fi
+    \textbar\ \href{mailto:aadhilanwer@gmail.com}{aadhilanwer@gmail.com}
+    \\[2pt]
+    \href{https://aadhilanwar.dev}{aadhilanwar.dev}
+    \textbar\ \href{https://github.com/aadhil-anwer}{github.com/aadhil-anwer}
+    \textbar\ \href{https://www.linkedin.com/in/aadhilanwer}{linkedin.com/in/aadhilanwer}
+\end{center}
+
+% ---------- PROFILE ----------
+\section{PROFILE}
+
+Network security engineer at GoDaddy. I work on segmentation and access control: what can talk to
+what, and how to check that the rules are right. I want to bring that work to AI safety and test
+whether the boundaries around AI systems hold. I am working on a study of network isolation in
+multi-tenant LLM inference. Strong foundation in TCP/IP, network protocols, Linux and
+infrastructure troubleshooting.
+
+% ---------- EXPERIENCE ----------
+\section{PROFESSIONAL EXPERIENCE}
+
+\resumeSubheading
+{GoDaddy}{Gurugram, India}
+{Security Engineer I}{July 2026 -- Present}
+
+\resumeListStart
+
+\item Help build a policy-as-code system for network microsegmentation: security policies written in
+YAML, kept in version control and applied to security groups through Terraform.
+
+\item Review other engineers' changes to network policy. Typical objections: unrestricted
+destinations, temporary rules with no removal plan, and ports wider than the service needs.
+
+\item Co-wrote the proof of concept for microsegmenting a production zone. Now write per-application
+policy by correlating security groups with firewall logs.
+
+\item Building a FastAPI tool that drafts least-privilege policy from firewall logs for a human to check.
+
+\item Built a Python proof of concept that finds AWS remote-access and database ports open to the internet.
+
+\resumeListEnd
+
+\resumeSubheading
+{GoDaddy}{Gurugram, India}
+{Security Engineer Intern}{January 2026 -- June 2026}
+
+\resumeListStart
+
+\item Supported enterprise network security operations, including firewall access reviews and
+segmentation work.
+
+\item Built a Python and Streamlit prototype for flow search, policy lookup and connectivity mapping.
+
+\item Worked on internal API penetration tests alongside senior testers.
+
+\resumeListEnd
+
+% ---------- PROJECTS ----------
+\section{RESEARCH \& PROJECTS}
+
+\resumeProject
+{Network Isolation in Multi-Tenant LLM Inference}
+{Independent Research, In Progress}
+
+\resumeListStart
+
+\item Asks whether what the network enforces drifts from what policy says when a Kubernetes and Cilium
+cluster serves several tenants, during scaling, restarts, relabels and policy updates. No results yet.
+
+\resumeListEnd
+
+\resumeProject
+{Network Segmentation Security Research}
+{Network Security}
+
+\resumeListStart
+
+\item Wrote two technical articles on how network isolation fails: parser confusion in VLAN tags at
+Layer 2, and VNI hopping in VXLAN and Geneve overlays. Published at
+\href{https://aadhilanwar.dev/blog/}{aadhilanwar.dev/blog}.
+
+\resumeListEnd
+
+\resumeProject
+{Production API Vulnerability Research}
+{Security Research}
+
+\resumeListStart
+
+\item Found and responsibly disclosed vulnerabilities in production APIs, including broken access
+control and payment parameter tampering, with proofs of concept to support remediation.
+
+\resumeListEnd
+
+\resumeProject
+{Low-Level HTTP/1.1 Server}
+{Network Programming}
+
+\resumeListStart
+
+\item Built an HTTP/1.1 server in Python using raw TCP sockets, implementing request parsing, chunked
+transfer encoding, input validation and connection-level error handling.
+
+\resumeListEnd
+
+% ---------- LEADERSHIP ----------
+\section{LEADERSHIP EXPERIENCE}
+
+\resumeSubheading
+{Cisco CyberSec Symposium, Lovely Professional University}
+{Punjab, India}
+{Cybersecurity Lead}{}
+
+\resumeListStart
+
+\item Led cybersecurity initiatives and delivered practical security workshops to more than 2,000
+students.
+
+\resumeListEnd
+
+% ---------- EDUCATION ----------
+\section{EDUCATION}
+
+\resumeSubheading
+{Lovely Professional University}{Punjab, India}
+{Bachelor's degree}{CGPA 8.2}
+
+% ---------- SKILLS ----------
+\section{TECHNICAL SKILLS}
+
+\textbf{Network Security:} Network Segmentation, Microsegmentation, Firewall Policy Engineering,
+Access Controls, Security Groups, Network ACLs, VLAN Security
+
+\textbf{Networking \& Infrastructure:} TCP/IP, TCP Sockets, HTTP/1.1, Switching, Routing, Linux,
+OpenStack, AWS
+
+\textbf{Automation \& Development:} Python, Bash, FastAPI, REST APIs, Terraform, GitHub Actions, Git,
+YAML, MCP
+
+\textbf{Tools:} Wireshark, Nmap, Burp Suite, Splunk, ELK, Metasploit, Nessus
+
+% ---------- CERTIFICATIONS ----------
+\section{CERTIFICATIONS \& AWARDS}
+
+AWS Certified Advanced Networking -- Specialty
+\textbar\ CompTIA Security+
+\textbar\ Network+
+\textbar\ CySA+
+\textbar\ PenTest+
+
+Top-5 finishes in national CTFs
+\textbar\ TryHackMe top 3\%
+\textbar\ INR 1,00,000 startup grant (blockchain feedback system)
+
+\end{document}

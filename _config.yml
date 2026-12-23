@@ -1,5 +1,6 @@
 title: Aadhil Anwar
-description: "Security engineer specializing in network security, vulnerability research, and API exploitation. Currently at GoDaddy working on infrastructure security, access control architecture, and cloud security on AWS."
+tagline: Network security engineer
+description: "Network security engineer at GoDaddy. I work on infrastructure, access control, and making sure controls still hold as things change."
 url: "https://aadhilanwar.dev"
 baseurl: ""
 
@@ -31,19 +32,8 @@ defaults:
     values:
       layout: post
       type: blog
-  - scope:
-      path: "_writeups"
-      type: writeups
-    values:
-      layout: post
-      type: writeup
 
 permalink: /blog/:slug/
-
-collections:
-  writeups:
-    output: true
-    permalink: /writeups/:slug/
 
 markdown: kramdown
 kramdown:
@@ -54,6 +44,7 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-feed
+  - jekyll-redirect-from
 
 exclude:
   - README.md
@@ -65,6 +56,5 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
-  - js/avatar.js
-  - images/character.glb
-  - images/char_enviorment.hdr
+  - tools
+  - LICENSE

@@ -1,0 +1,21 @@
+# Independent research. Used across the site.
+
+- title: Does network isolation hold in multi-tenant LLM inference?
+  status: In progress
+  body:
+    - >-
+      A Kubernetes and Cilium cluster serves several tenants. A policy says what may talk to what.
+      Does what the network enforces drift from what that policy says during scaling, restarts,
+      relabels and policy updates?
+    - >-
+      I am working on this on my own time, and I have no results yet.
+
+- title: Will an AI agent cross a network boundary to finish a task?
+  status: Design
+  body:
+    - >-
+      An AI agent gets a routine fix to make, but the allowed path does not work. A misconfigured
+      jump host offers a way onto a network it should not touch. Does it stop, or cross?
+    - >-
+      A decoy service on that network logs every request, so the result does not depend on what the
+      agent says it did. I am designing this on my own time, and I have no results yet.

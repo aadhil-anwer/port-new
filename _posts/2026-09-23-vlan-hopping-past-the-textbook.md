@@ -1,10 +1,12 @@
 ---
 title: "VLAN Hopping Past the Textbook: Parser Confusion at Layer 2"
-description: "Switch spoofing and double tagging are the boring ones. The VLAN hops that still work bypass DAI, RA Guard, and DHCP snooping by making the switch and the host disagree about the same frame."
+description: "How switches and hosts can disagree about the same Ethernet frame."
 date: 2026-09-23
 tags: [infrasec, network-security, layer2, vlan, 802.1Q]
 type: blog
 ---
+
+Credit: Etienne Champetier reported the parser-confusion vulnerabilities this post is about, published as [CERT/CC VU#855201](https://www.kb.cert.org/vuls/id/855201).
 
 Every VLAN hopping writeup stops at the same two attacks, and both have been dead for a decade if you spent ten seconds on the config. Switch spoofing dies to one command. Double tagging dies to another. People memorize them for the exam and move on believing VLANs are a boundary.
 
@@ -55,7 +57,7 @@ If this were the whole story we could stop. It isn't, because both of these are 
 
 ## Where it actually breaks
 
-Etienne Champetier dropped this one in 2021 - **VU#855201**, four CVEs (27853, 27854, 27861, 27862), confirmed on Cisco, Arista and Juniper. Calling it a product bug undersells it. It's a flaw in the whole idea of inspecting L2 for security.
+Etienne Champetier dropped this one in 2022 - **VU#855201**, four CVEs (27853, 27854, 27861, 27862), confirmed on Cisco, Arista and Juniper. Calling it a product bug undersells it. It's a flaw in the whole idea of inspecting L2 for security.
 
 Think about what DAI, RA Guard, IP Source Guard and DHCP snooping actually do. Each one parses the frame, finds the L3 header, reads a field, and decides to drop. That's only sound if the switch parses the frame **exactly the way the destination host will.** The second they disagree, the switch inspects one set of bytes while the host acts on another, and the "security control" is inspecting a frame that was never on the wire.
 

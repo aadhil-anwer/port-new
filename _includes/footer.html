@@ -2,25 +2,26 @@
   <div class="container-wide">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>Writings & Learning</h4>
-        <a href="{{ '/blog' | relative_url }}">Blog</a>
-        <a href="{{ '/writeups' | relative_url }}">Writeups</a>
-        <a href="{{ '/bookshelf' | relative_url }}">Bookshelf</a>
+        <h2>Writing</h2>
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
       </div>
       <div class="footer-col">
-        <h4>More</h4>
-        <a href="{{ '/projects' | relative_url }}">Projects</a>
-        <a href="{{ '/about' | relative_url }}">About</a>
-        <a href="{{ '/contact' | relative_url }}">Contact</a>
+        <h2>More</h2>
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/projects/' | relative_url }}">Projects</a>
+        <a href="{{ '/assets/resume.pdf' | relative_url }}">Resume</a>
       </div>
       <div class="footer-col">
-        <h4>Connect</h4>
-        <a href="https://github.com/aadhil-anwer" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://in.linkedin.com/in/aadhilanwer" target="_blank" rel="noopener">LinkedIn</a>
+        <h2>Connect</h2>
+        {% for link in site.data.profile.links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.name }}</a>
+        {% endfor %}
+        <a href="mailto:{{ site.data.profile.email }}">Email</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; {{ 'now' | date: '%Y' }} Aadhil Anwar &middot; Static HTML, no analytics, no trackers</p>
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ site.data.profile.name }}</p>
     </div>
   </div>
 </footer>

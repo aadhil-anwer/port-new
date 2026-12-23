@@ -1,24 +1,26 @@
 ---
 layout: default
 title: Projects
-description: "Security tools and projects by Aadhil Anwar. HTTP servers, network utilities, and security automation built with Python, Bash, and raw sockets."
+description: "Aadhil Anwar's network security projects at GoDaddy: segmentation policy as code, microsegmentation and policy tooling."
 ---
 <section class="page-section">
   <div class="container-wide">
     <h1 class="page-title">Projects</h1>
-    <p class="page-desc">Small tools and experiments. Most exist to answer a question I had.</p>
+    <p class="page-desc">My work at {{ site.data.profile.employer }}. The code is private.</p>
 
     <div class="projects-grid">
       {% for project in site.data.projects %}
-      <div class="project-card">
-        <h3>{{ project.name }}</h3>
+      <article class="project-card">
+        <h2>{{ project.name }}{% if project.private %} <span class="tag">Private</span>{% endif %}{% if project.status %} <span class="tag">{{ project.status }}</span>{% endif %}</h2>
         <p>{{ project.description }}</p>
+        {% if project.tech %}
         <div class="project-tech">
           {% for t in project.tech %}<span>{{ t }}</span>{% endfor %}
         </div>
+        {% endif %}
         {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>{% endif %}
-        {% if project.live %}<a href="{{ project.live }}" target="_blank" rel="noopener" class="project-link">Live Demo &rarr;</a>{% endif %}
-      </div>
+        {% if project.live %}<a href="{{ project.live }}" target="_blank" rel="noopener" class="project-link">Live demo &rarr;</a>{% endif %}
+      </article>
       {% endfor %}
     </div>
   </div>

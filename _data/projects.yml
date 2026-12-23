@@ -1,17 +1,39 @@
-# Add projects here. Just copy the format below.
+# Projects page and llms.txt. Optional keys: private, status, tech, github, live.
 
-- name: Low-Level HTTP/1.1 Server
-  description: An HTTP/1.1 server in Python on raw TCP sockets, no frameworks. Request parsing, chunked transfer encoding, input validation, and error handling, written to understand what the spec guarantees and what implementations actually do.
-  tech:
-    - Python
-    - TCP Sockets
-    - HTTP
-  # github: add the repo URL here once the code is published
-  # live: https://optional-live-url.com  (uncomment if there's a live demo)
+- name: Segmentation policy as code
+  private: true
+  status: Merged
+  description: >-
+    I write network segmentation policy as code, enforced through security groups. My merged
+    changes set baseline policy for new network zones and default rules for production.
+    I have had no production issues from my changes.
 
-# - name: Another Project
-#   description: Short description of what it does.
-#   tech:
-#     - Go
-#     - Redis
-#   github: https://github.com/aadhil-anwer/repo-name
+- name: Production microsegmentation
+  private: true
+  status: In progress
+  description: >-
+    I co-wrote the proof of concept for microsegmenting a production zone. It compared months of
+    firewall logs against the rules and defined default rule sets. My main work now is writing
+    per-application policy by correlating security groups with firewall logs.
+
+- name: Policy drafting tool
+  private: true
+  status: In progress
+  description: >-
+    Turns firewall flow logs and security groups into a draft least-privilege policy for a human to
+    check. It is in development and not yet in use.
+  tech: [FastAPI]
+
+- name: Zone and policy tooling
+  private: true
+  status: Prototype
+  description: >-
+    Zone-to-zone flow search, reverse lookup from address to policy, a policy parser and a
+    connectivity visualiser.
+  tech: [Python, Streamlit]
+
+- name: Cloud exposure check
+  private: true
+  status: Proof of concept
+  description: Checks AWS security groups for remote-access and database ports open to the internet.
+  tech: [Python, AWS]

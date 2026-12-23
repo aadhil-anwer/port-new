@@ -1,0 +1,6 @@
+<article class="talk-item">
+  <h3>{{ include.entry.title }}{% if include.entry.status %}&nbsp; <span class="tag">{{ include.entry.status }}</span>{% endif %}</h3>
+  {% for paragraph in include.entry.body %}
+  <p>{{ paragraph }}</p>
+  {% endfor %}
+</article>
