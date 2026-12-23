@@ -55,7 +55,7 @@
       "kind": "chip",
       "refersTo": "tag",
       "description": "Mono metadata tag for CVE ids, tech stack, post categories.",
-      "html": "<span class=\"ds-tag\">CVSS 9.1</span>",
+      "html": "<span class=\"ds-tag\">802.1Q</span>",
       "css": ".ds-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.675rem; font-weight: 500; letter-spacing: 0.01em; color: #a0a0ab; background: #161619; padding: 0.15rem 0.5rem; border-radius: 4px; }"
     },
     {

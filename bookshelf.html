@@ -19,9 +19,9 @@ description: "Aadhil Anwar's reading list: security and networking books, Malaya
       {% for subcat in all_subcats %}
       {% assign subcat_books = site.data.books | where: "subcategory", subcat %}
       <div class="shelf-block">
-        <h3 class="shelf-label">{{ subcat }}</h3>
+        <h2 class="shelf-label">{{ subcat }}</h2>
         {% for book in subcat_books %}
-        <span class="shelf-entry">{{ book.title }} <span class="text-muted">&mdash; {{ book.author }}</span></span>
+        <span class="shelf-entry">{{ book.title }} <span class="text-muted">by {{ book.author }}</span></span>
         {% endfor %}
       </div>
       {% endfor %}

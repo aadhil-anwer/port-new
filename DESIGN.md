@@ -9,7 +9,7 @@ colors:
   bg-code: "#161619"
   text-primary: "#ededef"
   text-secondary: "#a0a0ab"
-  text-muted: "#5c5c6a"
+  text-muted: "#868693"
   accent: "#6e56cf"
   accent-hover: "#7c66d4"
   link: "#8a8fff"
@@ -124,7 +124,7 @@ A near-monochrome dark palette: five tiers of near-black, three tiers of off-whi
 - **Raised** (#141418) / **Card** (#18181c) / **Elevated** (#1e1e24): Tiers 1-3. Depth is conveyed by getting lighter, never by shadow. **Code** (#161619) is the inline/block code surface.
 - **Bright Ink** (#ededef): Primary text and headings. Also the primary-button fill (an inversion: light button on dark page).
 - **Muted Ink** (#a0a0ab): Body copy and secondary text. Hits AA on every background tier.
-- **Faint Ink** (#5c5c6a): Timestamps, metadata, captions. Decorative/non-essential only — it does NOT clear AA 4.5:1 on the darkest backgrounds, so it is forbidden for body-length reading text.
+- **Faint Ink** (#868693): Timestamps, metadata, captions. Clears AA 4.5:1 on every background tier. Still not for body-length reading text.
 - **Hairline** (#23232b) / **Divider** (#1c1c22): Borders and section rules. One pixel, never a colored stripe.
 
 ### Status
@@ -146,7 +146,7 @@ A near-monochrome dark palette: five tiers of near-black, three tiers of off-whi
 - **Display** (700, 2.5rem, 1.15, -0.03em): The hero name. The single largest type on the site; deliberately restrained, never a fluid clamp that shouts.
 - **Headline** (700, 1.75rem, 1.2, -0.02em): Page titles on inner pages.
 - **Title** (700, 1.05rem, 1.3, -0.01em): Section headings (`h2`). Small for a heading — density is intentional.
-- **Body** (400, 0.925rem, 1.7): Prose. Generous 1.7 line-height earns the small size its readability. Cap measure at 65–75ch (`--max-width-prose: 800px`).
+- **Body** (400, 0.925rem, 1.7): Prose. Generous 1.7 line-height earns the small size its readability. Cap measure at 65–75ch (`--max-width-prose: 736px`). Every page shares the left edge of the nav and footer.
 - **Label** (500, 0.7rem, 0.08em, mono): Kickers, tags, dates. The only place wide tracking and (occasionally) caps are allowed.
 
 ### Named Rules
@@ -207,5 +207,5 @@ Flat by doctrine. The system uses **zero box-shadows**. Depth is communicated en
 - **Don't** use `background-clip: text` gradient text anywhere — emphasis is weight and size, in one solid color.
 - **Don't** use a `border-left`/`border-right` greater than 1px as a colored accent stripe; rewrite with a full border, a tier shift, or a leading mono label.
 - **Don't** introduce drop shadows or decorative glassmorphism to fake depth.
-- **Don't** set `--text-muted` (#5c5c6a) on body-length reading text; it fails AA on the dark backgrounds. It is for non-essential metadata only.
+- **Don't** set `--text-muted` (#868693) on body-length reading text. It is for metadata only.
 - **Don't** nest cards, or push display type past ~2.5rem. Quiet, not loud.

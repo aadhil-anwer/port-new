@@ -1,51 +1,41 @@
-# aadhilanwar.github.io
+# aadhilanwar.dev
 
-Personal portfolio and blog. Built with Jekyll, deployed on GitHub Pages.
+Personal site of Aadhil Anwar. Built with Jekyll, hosted on GitHub Pages.
 
-## Local Development
+## Run locally
 
 ```bash
-gem install bundler
 bundle install
 bundle exec jekyll serve
 ```
 
-Then open `http://localhost:4000`.
+Then open `http://localhost:4000`. The deploy workflow builds with Ruby 3.1.
 
-## Adding a Blog Post
+## Edit the content
 
-Create a new file in `_posts/` with the format `YYYY-MM-DD-slug.md`:
+| What | Where |
+|---|---|
+| Name, description, about paragraph, links | `_data/profile.yml` |
+| Current job | `_data/experience.yml` |
+| Projects | `_data/projects.yml` |
+| Research | `_data/research.yml` |
+| Certifications and other credentials | `_data/credentials.yml` |
+| Posts | `_posts/YYYY-MM-DD-slug.md` |
 
-```markdown
----
-title: "Your Post Title"
-description: "A short description."
-date: 2026-04-05
-tags: [security, networking]
-type: blog
----
+## Rebuild the resume
 
-Your content here in Markdown.
+The source is `tools/resume.tex`. Compile it with [Tectonic](https://tectonic-typesetting.github.io):
+
+```bash
+tectonic --outdir assets tools/resume.tex
 ```
 
-## Adding a Writeup
+## Deploy
 
-Same format, but in `_writeups/`:
+A push to `main` builds the site, deploys it to GitHub Pages and purges the Cloudflare cache.
 
-```markdown
----
-title: "CTF Name — Challenge Name"
-description: "Short description."
-date: 2026-04-05
-tags: [ctf, web]
-type: writeup
----
+## Licence
 
-Your writeup content here.
-```
-
-## Deploy to GitHub Pages
-
-1. Push to a repo named `aadhilanwar.github.io`
-2. Go to Settings > Pages > Source: Deploy from branch (main)
-3. Site will be live at `https://aadhilanwar.github.io`
+[MIT NON-AI](LICENSE): use the code, but not to train AI models. Posts, images and the resume are not
+part of the licence: all rights reserved. The fonts in `assets/fonts/` are under the SIL Open Font
+License. The `impeccable` skill in `.agents/`, `.claude/` and `.github/` is Apache 2.0.

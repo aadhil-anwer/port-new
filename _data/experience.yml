@@ -1,0 +1,21 @@
+# Current job. Used by llms.txt.
+
+title: GoDaddy
+roles:
+  - title: Security Engineer
+    dates: July 2026–present
+  - title: Intern
+    dates: January–June 2026
+
+entries:
+  - title: Reviewing what gets through
+    body:
+      - >-
+        I review changes to network policy. My typical objections are unrestricted destinations,
+        restricted zone-to-zone paths, temporary rules with no removal plan, and ports wider than
+        the service needs.
+
+also:
+  - Worked on internal API penetration tests alongside senior testers.
+  - Tested a new firewall access-request and expiry workflow and reported the problems I found.
+  - Helped teams outside network security through policy review and access problems.

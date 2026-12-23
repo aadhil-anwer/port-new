@@ -1,0 +1,30 @@
+# Name, one-line description and links. Used across the site.
+
+name: Aadhil Anwar
+role: Network security engineer
+employer: GoDaddy
+summary: >-
+  Network security engineer at GoDaddy. I work on infrastructure, access control, and making
+  sure controls still hold as things change.
+
+# The intro on the home page, under the name. One item per paragraph.
+about:
+  - >-
+    I work in network security: infrastructure, access control, and making sure controls still hold
+    as the environment around them changes. I also work on AI systems: what they can reach, who
+    allowed it, and whether anyone would notice if that changed.
+  - >-
+    I came to defense from the offensive side, where most of what I found had ordinary causes: trust
+    in the wrong place, or a check nobody made. I write here about networks, security, and what I'm
+    learning along the way.
+
+email: aadhilanwer@gmail.com
+
+# icon: a symbol in _includes/icons.html
+links:
+  - name: GitHub
+    icon: github
+    url: https://github.com/aadhil-anwer
+  - name: LinkedIn
+    icon: linkedin
+    url: https://in.linkedin.com/in/aadhilanwer

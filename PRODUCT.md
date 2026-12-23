@@ -16,7 +16,7 @@ Context: almost always a quick, intent-driven visit, often on mobile, often a si
 
 ## Product Purpose
 
-A personal portfolio for Aadhil Anwar, security engineer at GoDaddy. It exists to establish technical credibility and let the work speak: blog posts on networks and security, vulnerability writeups, certifications, talks, and a reading list. Success is a visitor leaving with an accurate, high impression of competence — "this person clearly knows what they're doing" — without the site ever having to say so explicitly.
+A personal portfolio for Aadhil Anwar, security engineer at GoDaddy. It exists to establish technical credibility and let the work speak: projects, research, posts on networks and security, and certifications. Success is a visitor leaving with an accurate, high impression of competence — "this person clearly knows what they're doing" — without the site ever having to say so explicitly.
 
 ## Brand Personality
 

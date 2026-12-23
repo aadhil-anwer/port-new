@@ -1,6 +1,6 @@
 ---
 title: "How I Found a Secret Backdoor to a University's News Feed"
-description: "A broken access control vulnerability in a university's API let anyone create, edit, or delete official press releases. No auth required. CVSS 9.6."
+description: "A broken access control vulnerability in a university's API let anyone create, edit, or delete official press releases. No auth required."
 date: 2025-01-07
 tags: [security, bug-bounty, broken-access-control, API-security]
 type: blog
@@ -95,9 +95,5 @@ Multiple failures stacking:
 **No Network Segmentation** - An internal CMS backend service was directly reachable from the public internet with no API gateway, no IP whitelist, no VPN.
 
 **Forgotten Infrastructure** - The default ASP.NET landing page says it all. This was deployed, wired to the production database, and abandoned. Nobody was watching.
-
-## CVSS 9.6 (Critical)
-
-Network-accessible, no authentication, full integrity impact on a public-facing communication channel. Availability impact is maximum - an attacker can wipe the entire news archive.
 
 Reported and patched.

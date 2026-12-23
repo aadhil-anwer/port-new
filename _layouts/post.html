@@ -25,6 +25,6 @@ layout: default
     {{ content }}
   </div>
   <footer class="post-footer">
-    <a href="{% if page.type == 'writeup' %}{{ '/writeups' | relative_url }}{% else %}{{ '/blog' | relative_url }}{% endif %}" class="back-link">&larr; Back to {% if page.type == 'writeup' %}writeups{% else %}blog{% endif %}</a>
+    <a href="{{ '/blog/' | relative_url }}" class="back-link">&larr; Back to blog</a>
   </footer>
 </article>
